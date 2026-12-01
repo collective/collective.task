@@ -26,7 +26,7 @@ test_environment_variables = """
     # Playwright (rfbrowser init) does not know ubuntu-latest 26.04 yet
     PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=ubuntu24.04-x64
 """
-test_matrix = {"6.2" = ["*"]}
+test_matrix = {"6.2" = ["3.14", "3.13", "3.12", "3.11"]}
 # horse-with-no-namespace: collective.excelexport 2.0 (pulled by collective.eeafaceted.z3ctable) ships a
 # setuptools -nspkg.pth that loads the pkgutil collective/__init__.py of the installed sources without running it,
 # which hides src/collective (No module named 'collective.task'). Not needed by the buildout.
