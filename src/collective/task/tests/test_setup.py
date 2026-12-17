@@ -50,8 +50,13 @@ class TestInstall(unittest.TestCase):
             self.assertIsNone(api.portal.get_registry_record(record, default=None))
         # the tasks stay in the site
         self.assertIn("task", self.portal.portal_types)
-        self.assertEqual(self.portal.portal_workflow.getChainForPortalType("task"), ("task_workflow",))
-        self.assertIn("collective.task:uninstall", HiddenProfiles().getNonInstallableProfiles())
+        self.assertEqual(
+            self.portal.portal_workflow.getChainForPortalType("task"),
+            ("task_workflow",),
+        )
+        self.assertIn(
+            "collective.task:uninstall", HiddenProfiles().getNonInstallableProfiles()
+        )
 
     # browserlayer.xml
     def test_browserlayer(self):
@@ -62,8 +67,12 @@ class TestInstall(unittest.TestCase):
     def test_icons(self):
         request = self.layer["request"]
         icons = getMultiAdapter((self.portal, request), name="iconresolver")
-        self.assertEqual(self.portal.portal_types.task.icon_expr, "string:contenttype/task")
-        self.assertEqual(icons.lookup("contenttype/task"), "++plone++bootstrap-icons/list-task.svg")
+        self.assertEqual(
+            self.portal.portal_types.task.icon_expr, "string:contenttype/task"
+        )
+        self.assertEqual(
+            icons.lookup("contenttype/task"), "++plone++bootstrap-icons/list-task.svg"
+        )
         transitions = [
             tr
             for tr in self.portal.portal_workflow.task_workflow.transitions.values()
@@ -73,7 +82,9 @@ class TestInstall(unittest.TestCase):
         for tr in transitions:
             name = f"collective.task-{tr.id}"
             self.assertEqual(tr.actbox_icon, f"%(portal_url)s/@@iconresolver/{name}")
-            self.assertEqual(icons.lookup(name), f"++plone++collective.task/{tr.id}.png")
+            self.assertEqual(
+                icons.lookup(name), f"++plone++collective.task/{tr.id}.png"
+            )
             # served by the resolver URL that imio.actionspanel puts in an img
             view = getMultiAdapter((self.portal, request), name="iconresolver")
             view.publishTraverse(request, name)
