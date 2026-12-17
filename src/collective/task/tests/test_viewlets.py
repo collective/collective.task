@@ -1,4 +1,5 @@
 from collective.task.browser.viewlets import TaskParentViewlet
+from collective.task.browser.viewlets import TasksListViewlet
 from collective.task.testing import COLLECTIVE_TASK_FUNCTIONAL_TESTING
 from plone import api
 from plone.app.testing import login
@@ -9,7 +10,8 @@ from plone.app.testing import TEST_USER_NAME
 import unittest
 
 
-class TestTaskParentViewlet(unittest.TestCase):
+class ViewletTestCase(unittest.TestCase):
+    """A task tree: task1, folder/task2/task3."""
 
     layer = COLLECTIVE_TASK_FUNCTIONAL_TESTING
 
@@ -30,6 +32,9 @@ class TestTaskParentViewlet(unittest.TestCase):
         self.task3 = api.content.create(
             container=self.task2, type="task", id="task3", title="Task3"
         )
+
+
+class TestTaskParentViewlet(ViewletTestCase):
 
     def test_viewlet_rendering(self):
         viewlet = TaskParentViewlet(self.task3, self.task3.REQUEST, None)
@@ -52,3 +57,14 @@ class TestTaskParentViewlet(unittest.TestCase):
             '<span>Above tasks</span>:&nbsp;\n    <a href="http://nohost/plone"',
             output,
         )
+
+
+class TestTasksListViewlet(ViewletTestCase):
+
+    def test_update(self):
+        viewlet = TasksListViewlet(self.task2, self.task2.REQUEST, None)
+        viewlet.update()
+        self.assertEqual(viewlet.table.results, [self.task3])
+        viewlet = TasksListViewlet(self.task3, self.task3.REQUEST, None)
+        viewlet.update()
+        self.assertEqual(viewlet.table.results, [])

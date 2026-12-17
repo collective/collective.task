@@ -18,6 +18,8 @@ Changelog
   [chris-adam]
 - Dropped support for Python 3.10.
   [chris-adam]
+- Checked the overridden methods against Plone 6.2 (unchanged) and tested the task view and tasks list viewlet ones.
+  [chris-adam]
 
 
 3.0.12 (2023-07-20)
