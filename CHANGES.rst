@@ -20,6 +20,8 @@ Changelog
   [chris-adam]
 - Checked the overridden methods against Plone 6.2 (unchanged) and tested the task view and tasks list viewlet ones.
   [chris-adam]
+- Replaced the image icons with `@@iconresolver` icons: `contenttype/task` (Bootstrap `list-task`), `collective.task-<transition>` for the workflow transitions; removed `task_icon.png`.
+  [chris-adam]
 
 
 3.0.12 (2023-07-20)

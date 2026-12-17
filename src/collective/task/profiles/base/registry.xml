@@ -57,4 +57,81 @@
   >
 </records>
 
+  <record name="plone.icon.contenttype/task">
+    <field type="plone.registry.field.TextLine">
+      <title>Task</title>
+    </field>
+    <value key="resource">++plone++bootstrap-icons/list-task.svg</value>
+  </record>
+
+  <record name="plone.icon.collective.task-back_in_created">
+    <field type="plone.registry.field.TextLine">
+      <title>Task transition back_in_created</title>
+    </field>
+    <value key="resource">++plone++collective.task/back_in_created.png</value>
+  </record>
+
+  <record name="plone.icon.collective.task-back_in_progress">
+    <field type="plone.registry.field.TextLine">
+      <title>Task transition back_in_progress</title>
+    </field>
+    <value key="resource">++plone++collective.task/back_in_progress.png</value>
+  </record>
+
+  <record name="plone.icon.collective.task-back_in_realized">
+    <field type="plone.registry.field.TextLine">
+      <title>Task transition back_in_realized</title>
+    </field>
+    <value key="resource">++plone++collective.task/back_in_realized.png</value>
+  </record>
+
+  <record name="plone.icon.collective.task-back_in_to_assign">
+    <field type="plone.registry.field.TextLine">
+      <title>Task transition back_in_to_assign</title>
+    </field>
+    <value key="resource">++plone++collective.task/back_in_to_assign.png</value>
+  </record>
+
+  <record name="plone.icon.collective.task-back_in_to_do">
+    <field type="plone.registry.field.TextLine">
+      <title>Task transition back_in_to_do</title>
+    </field>
+    <value key="resource">++plone++collective.task/back_in_to_do.png</value>
+  </record>
+
+  <record name="plone.icon.collective.task-do_closed">
+    <field type="plone.registry.field.TextLine">
+      <title>Task transition do_closed</title>
+    </field>
+    <value key="resource">++plone++collective.task/do_closed.png</value>
+  </record>
+
+  <record name="plone.icon.collective.task-do_in_progress">
+    <field type="plone.registry.field.TextLine">
+      <title>Task transition do_in_progress</title>
+    </field>
+    <value key="resource">++plone++collective.task/do_in_progress.png</value>
+  </record>
+
+  <record name="plone.icon.collective.task-do_realized">
+    <field type="plone.registry.field.TextLine">
+      <title>Task transition do_realized</title>
+    </field>
+    <value key="resource">++plone++collective.task/do_realized.png</value>
+  </record>
+
+  <record name="plone.icon.collective.task-do_to_assign">
+    <field type="plone.registry.field.TextLine">
+      <title>Task transition do_to_assign</title>
+    </field>
+    <value key="resource">++plone++collective.task/do_to_assign.png</value>
+  </record>
+
+  <record name="plone.icon.collective.task-do_to_do">
+    <field type="plone.registry.field.TextLine">
+      <title>Task transition do_to_do</title>
+    </field>
+    <value key="resource">++plone++collective.task/do_to_do.png</value>
+  </record>
+
 </registry>

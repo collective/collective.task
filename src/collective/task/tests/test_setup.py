@@ -2,6 +2,8 @@
 
 from collective.task.testing import COLLECTIVE_TASK_INTEGRATION_TESTING  # noqa
 from plone.base.utils import get_installer
+from Products.DCWorkflow.Transitions import TRIGGER_USER_ACTION
+from zope.component import getMultiAdapter
 
 import unittest
 
@@ -39,3 +41,24 @@ class TestInstall(unittest.TestCase):
         from plone.browserlayer import utils
 
         self.assertIn(ICollectiveTaskLayer, utils.registered_layers())
+
+    # types/task.xml, workflows/task_workflow, registry.xml
+    def test_icons(self):
+        request = self.layer["request"]
+        icons = getMultiAdapter((self.portal, request), name="iconresolver")
+        self.assertEqual(self.portal.portal_types.task.icon_expr, "string:contenttype/task")
+        self.assertEqual(icons.lookup("contenttype/task"), "++plone++bootstrap-icons/list-task.svg")
+        transitions = [
+            tr
+            for tr in self.portal.portal_workflow.task_workflow.transitions.values()
+            if tr.trigger_type == TRIGGER_USER_ACTION
+        ]
+        self.assertEqual(len(transitions), 10)
+        for tr in transitions:
+            name = f"collective.task-{tr.id}"
+            self.assertEqual(tr.actbox_icon, f"%(portal_url)s/@@iconresolver/{name}")
+            self.assertEqual(icons.lookup(name), f"++plone++collective.task/{tr.id}.png")
+            # served by the resolver URL that imio.actionspanel puts in an img
+            view = getMultiAdapter((self.portal, request), name="iconresolver")
+            view.publishTraverse(request, name)
+            self.assertTrue(b"".join(view()).startswith(b"\x89PNG"))

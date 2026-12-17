@@ -373,7 +373,7 @@
               i18n:attributes="title"
   >
     <action category="workflow"
-            icon="%(portal_url)s/++resource++collective.task/back_in_created.png"
+            icon="%(portal_url)s/@@iconresolver/collective.task-back_in_created"
             url=""
             i18n:translate=""
     >back_in_created</action>
@@ -390,7 +390,7 @@
               i18n:attributes="title"
   >
     <action category="workflow"
-            icon="%(portal_url)s/++resource++collective.task/back_in_progress.png"
+            icon="%(portal_url)s/@@iconresolver/collective.task-back_in_progress"
             url=""
             i18n:translate=""
     >back_in_progress</action>
@@ -407,7 +407,7 @@
               i18n:attributes="title"
   >
     <action category="workflow"
-            icon="%(portal_url)s/++resource++collective.task/back_in_realized.png"
+            icon="%(portal_url)s/@@iconresolver/collective.task-back_in_realized"
             url=""
             i18n:translate=""
     >back_in_realized</action>
@@ -424,7 +424,7 @@
               i18n:attributes="title"
   >
     <action category="workflow"
-            icon="%(portal_url)s/++resource++collective.task/back_in_to_assign.png"
+            icon="%(portal_url)s/@@iconresolver/collective.task-back_in_to_assign"
             url=""
             i18n:translate=""
     >back_in_to_assign</action>
@@ -441,7 +441,7 @@
               i18n:attributes="title"
   >
     <action category="workflow"
-            icon="%(portal_url)s/++resource++collective.task/back_in_to_do.png"
+            icon="%(portal_url)s/@@iconresolver/collective.task-back_in_to_do"
             url=""
             i18n:translate=""
     >back_in_to_do</action>
@@ -458,7 +458,7 @@
               i18n:attributes="title"
   >
     <action category="workflow"
-            icon="%(portal_url)s/++resource++collective.task/do_closed.png"
+            icon="%(portal_url)s/@@iconresolver/collective.task-do_closed"
             url=""
             i18n:translate=""
     >do_closed</action>
@@ -475,7 +475,7 @@
               i18n:attributes="title"
   >
     <action category="workflow"
-            icon="%(portal_url)s/++resource++collective.task/do_in_progress.png"
+            icon="%(portal_url)s/@@iconresolver/collective.task-do_in_progress"
             url=""
             i18n:translate=""
     >do_in_progress</action>
@@ -492,7 +492,7 @@
               i18n:attributes="title"
   >
     <action category="workflow"
-            icon="%(portal_url)s/++resource++collective.task/do_realized.png"
+            icon="%(portal_url)s/@@iconresolver/collective.task-do_realized"
             url=""
             i18n:translate=""
     >do_realized</action>
@@ -525,7 +525,7 @@
               i18n:attributes="title"
   >
     <action category="workflow"
-            icon="%(portal_url)s/++resource++collective.task/do_to_assign.png"
+            icon="%(portal_url)s/@@iconresolver/collective.task-do_to_assign"
             url=""
             i18n:translate=""
     >do_to_assign</action>
@@ -542,7 +542,7 @@
               i18n:attributes="title"
   >
     <action category="workflow"
-            icon="%(portal_url)s/++resource++collective.task/do_to_do.png"
+            icon="%(portal_url)s/@@iconresolver/collective.task-do_to_do"
             url=""
             i18n:translate=""
     >do_to_do</action>
