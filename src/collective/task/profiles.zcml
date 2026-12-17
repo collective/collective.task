@@ -6,19 +6,11 @@
     >
 
   <genericsetup:registerProfile
-      name="install-base"
-      title="collective.task"
-      description="Installs the collective.task base add-on."
-      provides="Products.GenericSetup.interfaces.EXTENSION"
-      directory="profiles/base"
-      />
-
-  <genericsetup:registerProfile
       name="default"
       title="collective.task"
       description="Installs the collective.task add-on."
       provides="Products.GenericSetup.interfaces.EXTENSION"
-      directory="profiles/plone6"
+      directory="profiles/default"
       />
 
   <genericsetup:registerProfile

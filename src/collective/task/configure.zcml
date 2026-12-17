@@ -10,8 +10,6 @@
 
   <i18n:registerTranslations directory="locales" />
 
-  <!--includeDependencies package="." /-->
-
   <include package="dexterity.localrolesfield" />
   <include package="plone.supermodel.exportimport" />
   <include package="plone.formwidget.masterselect" />

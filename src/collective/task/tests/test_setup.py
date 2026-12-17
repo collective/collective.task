@@ -29,6 +29,16 @@ class TestInstall(unittest.TestCase):
 
     def test_uninstall(self):
         """Test if collective.task is cleanly uninstalled."""
+        records = (
+            "plone.app.querystring.field.assigned_user.title",
+            "plone.app.querystring.field.due_date.title",
+            "collective.task.parents_fields",
+            "plone.bundles/collectivetask.csscompilation",
+            "plone.icon.contenttype/task",
+            "plone.icon.collective.task-do_to_do",
+        )
+        for record in records:
+            self.assertIsNotNone(api.portal.get_registry_record(record, default=None))
         self.installer.uninstall_product("collective.task")
         self.assertFalse(self.ipi("collective.task"))
         self.assertNotIn(ICollectiveTaskLayer, registered_layers())
@@ -36,14 +46,7 @@ class TestInstall(unittest.TestCase):
         for name in ("assigned_user", "assigned_group", "due_date"):
             self.assertNotIn(name, catalog.indexes())
             self.assertNotIn(name, catalog.schema())
-        for record in (
-            "plone.app.querystring.field.assigned_user.title",
-            "plone.app.querystring.field.due_date.title",
-            "collective.task.parents_fields",
-            "plone.bundles/collectivetask.csscompilation",
-            "plone.icon.contenttype/task",
-            "plone.icon.collective.task-do_to_do",
-        ):
+        for record in records:
             self.assertIsNone(api.portal.get_registry_record(record, default=None))
         # the tasks stay in the site
         self.assertIn("task", self.portal.portal_types)

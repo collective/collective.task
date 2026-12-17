@@ -24,6 +24,8 @@ Changelog
   [chris-adam]
 - Completed the uninstall profile: catalog columns, icons; the task type and workflow are kept, the 1.0 uninstall steps are no longer run; hidden from the site creation form.
   [chris-adam]
+- Merged the `install-base` and `plone6` profiles into `profiles/default` (`collective.task:install-base` is gone), removed `PLONE_VERSION`.
+  [chris-adam]
 
 
 3.0.12 (2023-07-20)

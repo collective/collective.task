@@ -57,6 +57,18 @@
   >
 </records>
 
+  <records interface="Products.CMFPlone.interfaces.IBundleRegistry"
+           prefix="plone.bundles/collectivetask"
+  >
+    <value key="enabled">True</value>
+    <value key="jscompilation" />
+    <value key="csscompilation">++resource++collective.task/collectivetask.css</value>
+    <value key="expression" />
+    <value key="depends" />
+    <value key="load_async">False</value>
+    <value key="load_defer">False</value>
+  </records>
+
   <record name="plone.icon.contenttype/task">
     <field type="plone.registry.field.TextLine">
       <title>Task</title>
