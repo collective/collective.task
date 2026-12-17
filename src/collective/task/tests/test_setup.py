@@ -1,7 +1,11 @@
 """Setup/installation tests for this package."""
 
+from collective.task.interfaces import ICollectiveTaskLayer
+from collective.task.setuphandlers import HiddenProfiles
 from collective.task.testing import COLLECTIVE_TASK_INTEGRATION_TESTING  # noqa
+from plone import api
 from plone.base.utils import get_installer
+from plone.browserlayer.utils import registered_layers
 from Products.DCWorkflow.Transitions import TRIGGER_USER_ACTION
 from zope.component import getMultiAdapter
 
@@ -27,6 +31,24 @@ class TestInstall(unittest.TestCase):
         """Test if collective.task is cleanly uninstalled."""
         self.installer.uninstall_product("collective.task")
         self.assertFalse(self.ipi("collective.task"))
+        self.assertNotIn(ICollectiveTaskLayer, registered_layers())
+        catalog = self.portal.portal_catalog
+        for name in ("assigned_user", "assigned_group", "due_date"):
+            self.assertNotIn(name, catalog.indexes())
+            self.assertNotIn(name, catalog.schema())
+        for record in (
+            "plone.app.querystring.field.assigned_user.title",
+            "plone.app.querystring.field.due_date.title",
+            "collective.task.parents_fields",
+            "plone.bundles/collectivetask.csscompilation",
+            "plone.icon.contenttype/task",
+            "plone.icon.collective.task-do_to_do",
+        ):
+            self.assertIsNone(api.portal.get_registry_record(record, default=None))
+        # the tasks stay in the site
+        self.assertIn("task", self.portal.portal_types)
+        self.assertEqual(self.portal.portal_workflow.getChainForPortalType("task"), ("task_workflow",))
+        self.assertIn("collective.task:uninstall", HiddenProfiles().getNonInstallableProfiles())
 
     def test_uninstall_1(self):
         """Test if collective.task is cleanly uninstalled."""
@@ -37,10 +59,7 @@ class TestInstall(unittest.TestCase):
     # browserlayer.xml
     def test_browserlayer(self):
         """Test that ICollectiveTaskLayer is registered."""
-        from collective.task.interfaces import ICollectiveTaskLayer
-        from plone.browserlayer import utils
-
-        self.assertIn(ICollectiveTaskLayer, utils.registered_layers())
+        self.assertIn(ICollectiveTaskLayer, registered_layers())
 
     # types/task.xml, workflows/task_workflow, registry.xml
     def test_icons(self):

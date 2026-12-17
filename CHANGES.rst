@@ -22,6 +22,8 @@ Changelog
   [chris-adam]
 - Replaced the image icons with `@@iconresolver` icons: `contenttype/task` (Bootstrap `list-task`), `collective.task-<transition>` for the workflow transitions; removed `task_icon.png`.
   [chris-adam]
+- Completed the uninstall profile: catalog columns, icons; the task type and workflow are kept, the 1.0 uninstall steps are no longer run; hidden from the site creation form.
+  [chris-adam]
 
 
 3.0.12 (2023-07-20)

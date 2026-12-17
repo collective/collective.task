@@ -39,6 +39,11 @@
       directory="profiles/uninstall"
       />
 
+  <utility
+      factory=".setuphandlers.HiddenProfiles"
+      name="collective.task-hiddenprofiles"
+      />
+
   <genericsetup:importStep
       name="collective.task-postInstall"
       title="collective.task post_install import step"

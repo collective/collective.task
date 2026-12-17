@@ -1,8 +1,10 @@
 """Initial setup."""
 
 from dexterity.localroles.utils import add_fti_configuration
+from plone.base.interfaces import INonInstallable
 from plone.registry.interfaces import IRegistry
 from zope.component import getUtility
+from zope.interface import implementer
 
 import logging
 
@@ -110,3 +112,10 @@ def uninstall_1(context):
         if wf in pw:
             pw.manage_delObjects(ids=[wf])
             logger.info("Removed %s from portal_workflow" % wf)
+
+
+@implementer(INonInstallable)
+class HiddenProfiles:
+    def getNonInstallableProfiles(self):
+        """Hide the uninstall profile from the site creation form."""
+        return ["collective.task:uninstall"]
