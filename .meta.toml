@@ -41,7 +41,6 @@ horse-with-no-namespace
     imio.actionspanel @ file://{toxinidir}/sources/imio.actionspanel
     imio.helpers @ file://{toxinidir}/sources/imio.helpers
     imio.history @ file://{toxinidir}/sources/imio.history
-    imio.migrator @ file://{toxinidir}/sources/imio.migrator
     plone.formwidget.masterselect @ file://{toxinidir}/sources/plone.formwidget.masterselect
 """
 

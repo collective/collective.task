@@ -95,25 +95,6 @@ def post_install(context):
         registry["collective.task.parents_fields"] = PARENTS_FIELDS_CONFIG
 
 
-def uninstall_1(context):
-    """Uninstall script for 1.0 version."""
-    if context.readDataFile("collectivetask_uninstall_1_marker.txt") is None:
-        return
-
-    site = context.getSite()
-    pt = site.portal_types
-    for typ in ("information", "opinion", "task", "validation"):
-        if typ in pt:
-            pt.manage_delObjects(ids=[typ])
-            logger.info("Removed %s from portal_types" % typ)
-
-    pw = site.portal_workflow
-    for wf in ("basic_task_workflow", "task_workflow", "validation_workflow"):
-        if wf in pw:
-            pw.manage_delObjects(ids=[wf])
-            logger.info("Removed %s from portal_workflow" % wf)
-
-
 @implementer(INonInstallable)
 class HiddenProfiles:
     def getNonInstallableProfiles(self):

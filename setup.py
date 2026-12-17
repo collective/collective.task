@@ -46,7 +46,6 @@ setup(
         "dexterity.localroles>=2.0.0a0",
         "dexterity.localrolesfield>=2.0.0a0",
         "imio.helpers>=1.0.0rc2",
-        "imio.migrator",
         "plone.api",
         "plone.app.dexterity",
         "plone.app.layout",

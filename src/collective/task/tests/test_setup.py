@@ -53,12 +53,6 @@ class TestInstall(unittest.TestCase):
         self.assertEqual(self.portal.portal_workflow.getChainForPortalType("task"), ("task_workflow",))
         self.assertIn("collective.task:uninstall", HiddenProfiles().getNonInstallableProfiles())
 
-    def test_uninstall_1(self):
-        """Test if collective.task is cleanly uninstalled."""
-        self.portal.portal_setup.runAllImportStepsFromProfile(
-            "profile-collective.task:uninstall_1.0"
-        )
-
     # browserlayer.xml
     def test_browserlayer(self):
         """Test that ICollectiveTaskLayer is registered."""

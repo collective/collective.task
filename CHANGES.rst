@@ -26,6 +26,8 @@ Changelog
   [chris-adam]
 - Merged the `install-base` and `plone6` profiles into `profiles/default` (`collective.task:install-base` is gone), removed `PLONE_VERSION`.
   [chris-adam]
+- Removed the upgrade steps, the `uninstall_1.0` profile and the `imio.migrator` dependency (sites are rebuilt); profile version 1000.
+  [chris-adam]
 
 
 3.0.12 (2023-07-20)

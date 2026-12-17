@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <metadata>
-  <version>103</version>
+  <version>1000</version>
   <dependencies>
     <dependency>profile-plone.formwidget.masterselect:default</dependency>
   </dependencies>
