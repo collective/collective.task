@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Operation Definitions --><registry xmlns:i18n="http://xml.zope.org/namespaces/i18n"
+<!-- Operation Definitions -->
+<registry xmlns:i18n="http://xml.zope.org/namespaces/i18n"
           i18n:domain="plone"
 >
 
@@ -26,5 +27,39 @@
            remove="True"
   >
 </records>
+
+  <record name="plone.icon.contenttype/task"
+          remove="True"
+  />
+  <record name="plone.icon.collective.task-back_in_created"
+          remove="True"
+  />
+  <record name="plone.icon.collective.task-back_in_progress"
+          remove="True"
+  />
+  <record name="plone.icon.collective.task-back_in_realized"
+          remove="True"
+  />
+  <record name="plone.icon.collective.task-back_in_to_assign"
+          remove="True"
+  />
+  <record name="plone.icon.collective.task-back_in_to_do"
+          remove="True"
+  />
+  <record name="plone.icon.collective.task-do_closed"
+          remove="True"
+  />
+  <record name="plone.icon.collective.task-do_in_progress"
+          remove="True"
+  />
+  <record name="plone.icon.collective.task-do_realized"
+          remove="True"
+  />
+  <record name="plone.icon.collective.task-do_to_assign"
+          remove="True"
+  />
+  <record name="plone.icon.collective.task-do_to_do"
+          remove="True"
+  />
 
 </registry>

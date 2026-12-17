@@ -3,4 +3,3 @@ include =
     src/collective/*
 omit =
     */test*
-    */migrations/*

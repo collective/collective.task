@@ -1,9 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- The task type and its task_workflow are kept: the tasks stay in the site. -->
 <object meta_type="Plone Types Tool"
         name="portal_types"
->
-  <object meta_type="Dexterity FTI"
-          name="task"
-          remote="True"
-  />
-</object>
+/>

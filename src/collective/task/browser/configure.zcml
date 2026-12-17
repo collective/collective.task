@@ -20,6 +20,12 @@
       name="collective.task"
       directory="static"
       />
+  <!-- ++plone++ files can be served by @@iconresolver/<name> -->
+  <plone:static
+      directory="static"
+      name="collective.task"
+      type="plone"
+      />
 
   <!-- Viewlets -->
   <browser:viewlet

@@ -8,7 +8,9 @@
   >
     <indexed_attr value="assigned_user" />
   </index>
-  <column value="assigned_user" />
+  <column remove="True"
+          value="assigned_user"
+  />
 
   <index meta_type="FieldIndex"
          name="assigned_group"
@@ -16,7 +18,9 @@
   >
     <indexed_attr value="assigned_group" />
   </index>
-  <column value="assigned_group" />
+  <column remove="True"
+          value="assigned_group"
+  />
 
   <index meta_type="DateIndex"
          name="due_date"
@@ -24,5 +28,7 @@
   >
     <property name="index_naive_time_as_local">True</property>
   </index>
-  <column value="due_date" />
+  <column remove="True"
+          value="due_date"
+  />
 </object>
